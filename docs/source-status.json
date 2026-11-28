@@ -1,6 +1,6 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-11-28T19:08:38.094Z",
+  "checked_at": "2026-11-28T20:09:59.480Z",
   "status": "SECONDARY_CHECKED_NO_CHANGE",
   "snapshot_sha256": "bf4f0b065badeb1b6e40dedff28a41706e7f19997a25e65d1b63944f6f563ac5",
   "provider": "MINH_NGOC",
@@ -12,7 +12,7 @@
   },
   "jackpots": {
     "schema": "vlt-jackpots-v1",
-    "checked_at": "2026-11-28T19:08:35.623Z",
+    "checked_at": "2026-11-28T20:09:57.139Z",
     "games": {
       "mega": {
         "game": "mega",
