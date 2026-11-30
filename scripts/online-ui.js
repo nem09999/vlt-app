@@ -5,7 +5,7 @@ function secondaryMeta(snapshot){
 }
 function attachSecondary(target,snapshot){const meta=secondaryMeta(snapshot);if(meta.isSecondary){target.trust='SECONDARY_SOURCE_PENDING_OFFICIAL';target.pending_official_records=meta.records;target.provenance=meta.provenance;}return meta.isSecondary;}
 function cacheActive(){save(STORE,{schema:'vlt-offline-snapshot-v2',cache_schema:'vlt-snapshot-cache-v1',data:active.data,source_name:active.source_name,trust:active.trust,provenance:active.provenance||null,pending_official_records:active.pending_official_records||[]});}
-function showSecondary(){if(active.trust==='SECONDARY_SOURCE_PENDING_OFFICIAL'){text('data-trust','Có dữ liệu Minh Ngọc · chờ Vietlott đối chiếu');text('source-info',JSON.stringify({source:active.provenance,pending_official_records:active.pending_official_records||[],verification:'SECONDARY_SOURCE_PENDING_OFFICIAL',official_issuance:false},null,2));}}
+function showSecondary(){if(active.trust==='SECONDARY_SOURCE_PENDING_OFFICIAL'){text('data-trust','Có dữ liệu Minh Ngọc · chờ Vietlott đối chiếu');text('source-info','Nguồn dữ liệu đang dùng: Xổ Số Minh Ngọc. Số kỳ chờ đối chiếu Vietlott: '+(active.pending_official_records||[]).length+'. Các kỳ này chưa đủ điều kiện để tạo bản khóa mới.');}}
 const baseUpdateCards=updateCards;updateCards=function(){baseUpdateCards();showSecondary();};
 function restoreSecondaryCache(){try{const stored=JSON.parse(localStorage.getItem(STORE)||'null');if(stored?.data&&stored.cache_schema==='vlt-snapshot-cache-v1'&&JSON.stringify(VLTData.validate(stored.data))===JSON.stringify(active.data))attachSecondary(active,stored);}catch{}showSecondary();}
 const baseReadStored=readStored;readStored=function(){baseReadStored();restoreSecondaryCache();};

@@ -1,12 +1,26 @@
 const LOCK_API='https://api.github.com/repos/nem09999/vlt-app/actions/runs/';
 let viewedLocks={};
 async function loadLocks(){
- const host=el('locked-records');host.replaceChildren();text('lock-status','Đang kiểm tra bản khóa trên GitHub…');
+ const host=el('locked-records');host.replaceChildren();viewedLocks={};text('lock-status','Đang kiểm tra bản khóa trên GitHub…');
  try{
   const res=await fetch(RAW+'locks/index.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
   if(!res.ok)throw Error('Chưa có bản khóa trên GitHub (HTTP '+res.status+')');const index=await res.json();
   if(index.schema!=='vlt-lock-index-v1'||!Array.isArray(index.records)||index.records.length>20000)throw Error('Danh mục khóa không hợp lệ');
   const selected=['mega','power'].map(g=>index.records.filter(r=>r.game===g).sort((a,b)=>b.target_date.localeCompare(a.target_date))[0]).filter(Boolean);
+  const manifest=await fetch(RAW+'latest.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const latest=['mega','power'].map(game=>{
+   const local=active.data[game].at(-1);
+   const date=manifest?.cutoffs?.[game];
+   if(manifest?.schema==='vlt-manifest-v1'&&VLTData.validDate(date)&&date!==local.date)return {game,date};
+   return {...local,game};
+  });
+  for(const draw of latest){
+   if(index.records.some(r=>r.game===draw.game&&r.target_date===draw.date&&(!draw.id||r.target_id===draw.id)))continue;
+   const notice=document.createElement('p');
+   notice.className='notice';
+   notice.textContent=names[draw.game]+(draw.id?' #'+draw.id:'')+' · '+draw.date+': danh mục GitHub chưa có bản khóa trước giờ quay. Mục dưới hiển thị bản khóa gần nhất có thể xác minh.';
+   host.append(notice);
+  }
   for(const entry of selected){
    if(!/^(mega|power)-\d{5}\.json$/.test(entry.file)||entry.file!==entry.game+'-'+entry.target_id+'.json'||!/^[a-f0-9]{64}$/.test(entry.sha256))throw Error('Đường dẫn bản khóa không hợp lệ');
    const rr=await fetch(RAW+'locks/'+entry.file,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});if(!rr.ok)throw Error('Không đọc được bản khóa');const raw=await rr.text();if(raw.length>100000||await digest(raw)!==entry.sha256)throw Error('Mã kiểm tra bản khóa không khớp');
