@@ -1,0 +1,26 @@
+{
+  "schema": "vlt-source-receipt-v1",
+  "updated_at": "2026-12-01T19:29:19.336Z",
+  "previous_sha256": "65f5b7219ac76091de0dcca6422e047b74e517c74b6e70bd6f38f32daf8e6dab",
+  "snapshot_sha256": "7f5807a64e3579fa294db3b2f1bd7b9b340b1ac313f8a8aa610442ae4bbe6460",
+  "added": 1,
+  "evidence": [
+    {
+      "provider": "MINH_NGOC",
+      "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
+      "method": "GET",
+      "collected_at": "2026-12-01T19:29:19.304Z",
+      "sha256": "571a2cf6bc0d1fc217e26321d12cbb80bb2d96b54c56333c48baf82c36a978a8",
+      "bytes": 267017
+    },
+    {
+      "provider": "MINH_NGOC",
+      "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
+      "method": "GET",
+      "collected_at": "2026-12-01T19:29:19.323Z",
+      "sha256": "0fe4e72c90e80c4ca5647f7a5a8e1a2afe89a31d1d583920915d67c6216e0d96",
+      "bytes": 303485
+    }
+  ],
+  "official_issuance": false
+}
