@@ -1,19 +1,18 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-05T18:07:25.223Z",
-  "status": "UPDATED",
+  "checked_at": "2026-12-05T19:31:25.988Z",
+  "status": "SECONDARY_CHECKED_NO_CHANGE",
   "snapshot_sha256": "5fead82655503e212ca625515165b368eb57945a82ef39b6ab276433f82abbd2",
-  "added": 1,
   "provider": "MINH_NGOC",
   "verification": "SECONDARY_SOURCE_PENDING_OFFICIAL",
   "official_unavailable": true,
   "overlap": {
     "mega": 10,
-    "power": 9
+    "power": 10
   },
   "jackpots": {
     "schema": "vlt-jackpots-v1",
-    "checked_at": "2026-12-05T18:07:23.347Z",
+    "checked_at": "2026-12-05T19:31:24.233Z",
     "games": {
       "mega": {
         "game": "mega",
