@@ -10,14 +10,17 @@
  function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;}
  function render(){for(const g of ['mega','power']){
   const box=document.getElementById(g+'-jackpot');if(!box)continue;box.replaceChildren();
-  box.append(node('h3','Kết quả kỳ gần nhất'));
-  const candidate=cache?.games?.[g],official=validRecord(candidate,g)?candidate:null,latest=active.data[g].at(-1),r=official||latest;
+  box.append(node('h3','Kết quả chính thức Vietlott'));
+  const candidate=cache?.games?.[g],official=validRecord(candidate,g)?candidate:null,latest=active.data[g].at(-1),r=official;
   const newer=official&&(+latest.id>+r.id||latest.date>r.date),aged=official&&Date.now()-Date.parse(r.checked_at)>36*3600000;
+  if(official){
   box.append(node('p','#'+r.id+' · '+r.date,'jp-draw'));
   const balls=node('div',undefined,'balls jp-balls');r.result.slice(0,6).forEach(n=>balls.append(node('span',String(n).padStart(2,'0'),'ball')));
   if(g==='power'){balls.append(node('span','+','jp-plus'));const extra=node('span',String(r.result[6]).padStart(2,'0'),'ball jp-special');extra.setAttribute('aria-label','Số đặc biệt '+r.result[6]);balls.append(extra);}box.append(balls);
-  if(!official)box.append(node('p','Bộ số theo snapshot hiện có · Jackpot chưa xác minh Vietlott.','jp-warning'));
-  else if(!navigator.onLine||networkError||newer||aged||cache.errors?.[g])box.append(node('p','Bản lưu theo ngày nguồn '+r.date+' · chưa xác nhận có phải kỳ mới nhất hiện tại.','jp-warning'));
+  }
+  if(!official)box.append(node('p','Jackpot chưa xác minh: chờ kết quả chính thức từ Vietlott.','jp-warning'));
+  else if(newer)box.append(node('p','Đang hiển thị kỳ đã xác nhận '+r.date+'; Vietlott chưa xác nhận kỳ mới hơn với VLT.','jp-warning'));
+  else if(!navigator.onLine||networkError||aged||cache.errors?.[g])box.append(node('p','Bản lưu theo ngày nguồn '+r.date+' · chưa xác nhận có phải kỳ mới nhất hiện tại.','jp-warning'));
   else box.append(node('p','Đã đọc nguồn Vietlott · kiểm tra '+new Date(r.checked_at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}),'jp-source'));
   for(const name of g==='mega'?['Jackpot']:['Jackpot 1','Jackpot 2']){
    const a=official?.awards?.[name],section=node('div',undefined,'jp-award');section.append(node('strong',name));
