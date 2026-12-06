@@ -1,6 +1,6 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-06T08:45:03.248Z",
+  "checked_at": "2026-12-06T09:03:32.709Z",
   "status": "VERIFIED_NO_CHANGE",
   "snapshot_sha256": "1aeabb91d1c02aae6f7dee07e0e5b047483065763d491d9c260f51aacfdd15e3",
   "provider": "MINH_NGOC_DAI_PHAT",
@@ -13,7 +13,7 @@
   ],
   "jackpots": {
     "schema": "vlt-jackpots-v1",
-    "checked_at": "2026-12-06T08:45:01.319Z",
+    "checked_at": "2026-12-06T09:03:31.255Z",
     "games": {
       "power": {
         "game": "power",
