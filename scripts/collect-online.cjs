@@ -1,6 +1,6 @@
 'use strict';const fs=require('fs'),path=require('path'),crypto=require('crypto'),{collect}=require('./collector.cjs'),MN=require('./minhngoc.cjs'),D=require('../lib/data.cjs'),X=require('./cross-check.cjs'),DP=require('./daiphat.cjs');const P=path.resolve(__dirname,'../docs'),hash=x=>crypto.createHash('sha256').update(x).digest('hex');
-let jackpots=null;
-function writeStatus(status){fs.writeFileSync(path.join(P,'source-status.json'),JSON.stringify({schema:'vlt-source-status-v1',checked_at:new Date().toISOString(),...status,jackpots},null,2));}
+let jackpots=null,secondaryJackpots={};
+function writeStatus(status){fs.writeFileSync(path.join(P,'source-status.json'),JSON.stringify({schema:'vlt-source-status-v1',checked_at:new Date().toISOString(),...status,jackpots,jackpots_cross_checked:secondaryJackpots},null,2));}
 async function collectAvailable(data,pending=[],prelock=false){
  if(prelock){
   try{return await X.collect(data);}catch(e){console.warn('DUAL_UNAVAILABLE: '+e.message);}
@@ -14,13 +14,14 @@ async function collectAvailable(data,pending=[],prelock=false){
   const result=await MN.collect(data);return {...result,official_unavailable:true};
  }
 }
-(async()=>{let previous={};try{previous=JSON.parse(fs.readFileSync(path.join(P,'source-status.json'),'utf8')).jackpots||{};}catch{}
+(async()=>{let previous={};try{const saved=JSON.parse(fs.readFileSync(path.join(P,'source-status.json'),'utf8'));previous=saved.jackpots||{};secondaryJackpots=saved.jackpots_cross_checked||{};}catch{}
  const prelock=process.argv.includes('--prelock');
  jackpots=prelock?previous:await require('../lib/jackpot.cjs').collect(previous);
  const manifest=JSON.parse(fs.readFileSync(path.join(P,'latest.json'),'utf8'));
  if(!/^snapshots\/[a-f0-9]{64}\.json$/.test(manifest.snapshot))throw Error('Invalid snapshot path');
  const old=fs.readFileSync(path.join(P,manifest.snapshot));if(hash(old)!==manifest.sha256)throw Error('Snapshot integrity failed');
  const current=JSON.parse(old),result=await collectAvailable(current.data,current.pending_official_records||[],prelock);
+ if(result.secondary_jackpots)secondaryJackpots={...secondaryJackpots,...result.secondary_jackpots};
  const source={provider:result.provider,verification:result.verification,official_unavailable:!!result.official_unavailable,overlap:result.overlap||null,eligible_games:result.eligible_games||null};
  const key=r=>r.game+':'+r.id+':'+r.date,oldPending=current.pending_official_records||[];
  const verified=new Set((result.verified_records||[]).map(key)),dual=new Map((result.dual_records||[]).map(r=>[key(r),r]));
