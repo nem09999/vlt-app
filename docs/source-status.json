@@ -1,11 +1,11 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-06T09:04:09.073Z",
+  "checked_at": "2026-12-06T10:30:34.474Z",
   "status": "VERIFIED_NO_CHANGE",
   "snapshot_sha256": "1aeabb91d1c02aae6f7dee07e0e5b047483065763d491d9c260f51aacfdd15e3",
   "provider": "MINH_NGOC_DAI_PHAT",
   "verification": "MINH_NGOC_DAI_PHAT_MATCH",
-  "official_unavailable": true,
+  "official_unavailable": false,
   "overlap": null,
   "eligible_games": [
     "mega",
@@ -105,14 +105,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
-          "collected_at": "2026-12-06T09:04:08.831Z",
-          "sha256": "3bb8d2f68b5bfe7e2ceadfbbe0c16cfc5c5e3b1980f01051517cfbb99365fbd0"
+          "collected_at": "2026-12-06T10:30:34.273Z",
+          "sha256": "1050ddd5ab2345819933fc30427c167cb98bf3a65bf84db418a4788d4a1c6ec9"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-mega-xo-so-mega-645.html",
-          "collected_at": "2026-12-06T09:04:08.099Z",
-          "sha256": "7df3e6b25a3f56396d1b6f075957271d66abff3520027f95969acbe324fd173b"
+          "collected_at": "2026-12-06T10:30:33.628Z",
+          "sha256": "8798bafdd6ff92452b07c12e00a3c7083bef38cd0a3fc7d649efdc3562c93a7d"
         }
       ]
     },
@@ -144,14 +144,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
-          "collected_at": "2026-12-06T09:04:09.039Z",
-          "sha256": "9a6af72179cea0abf32ef7e1cee7f7696aa16913becebaef454dad7c8f40a600"
+          "collected_at": "2026-12-06T10:30:34.439Z",
+          "sha256": "a76225b83d1fccc354c8e8e261e4dd5438b7d5c34a52989d870d16b11233b880"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
-          "collected_at": "2026-12-06T09:04:08.155Z",
-          "sha256": "e322c7205f85a4633d1c656b4f5c9b464d788b708bf83d78788b4c101f73778e"
+          "collected_at": "2026-12-06T10:30:33.596Z",
+          "sha256": "ce14f1780d991a571943933c66d7788febe79ac37b0eed94995dadebe0f0eed7"
         }
       ]
     }
