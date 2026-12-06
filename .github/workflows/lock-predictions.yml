@@ -5,6 +5,7 @@ on:
     - cron: '17 9 * * 2-6,0'
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/lock-predictions.yml'
       - 'scripts/lock-predictions.py'
@@ -32,7 +33,7 @@ jobs:
       - name: Install pinned numeric engine
         run: python -m pip install --disable-pip-version-check --no-cache-dir numpy==2.3.5
       - name: Refresh and validate source snapshot
-        run: node scripts/collect-online.cjs
+        run: node scripts/collect-online.cjs --prelock
       - name: Create each target once before cutoff
         id: generate
         run: python scripts/lock-predictions.py
