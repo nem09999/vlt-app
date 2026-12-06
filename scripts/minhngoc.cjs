@@ -1,5 +1,5 @@
 'use strict';
-const D=require('../lib/data.cjs'),crypto=require('crypto');
+const P=require('../lib/secondary-prizes.cjs'),D=require('../lib/data.cjs'),crypto=require('crypto');
 const URLS={mega:'https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html',power:'https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html'};
 function parse(html,game){
  const title=html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'';
@@ -22,7 +22,8 @@ async function collect(current,request=fetch,record=()=>{}){
   const url=URLS[game],res=await request(url,{redirect:'error',signal:AbortSignal.timeout(20000)});if(!res.ok)throw Error('Minh Ngọc HTTP '+res.status);
   const bytes=Buffer.from(await res.arrayBuffer());if(bytes.length>3*1024*1024)throw Error('Minh Ngọc: phản hồi quá lớn');
   const ev={provider:'MINH_NGOC',url,method:'GET',collected_at:new Date().toISOString(),sha256:crypto.createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length};evidence.push(ev);record(ev,bytes);
-  return {game,rows:parse(bytes.toString('utf8'),game)};
+  const html=bytes.toString('utf8'),rows=parse(html,game);
+  return {game,rows,awards:Object.fromEntries(rows.map(r=>[r.id,P.extract(html,game,'MINH_NGOC',r)]))};
  }));
  const errors=results.filter(r=>r.status==='rejected');if(errors.length)throw Error(errors.map(r=>r.reason.message).join('; '));
  for(const {value:{game,rows}} of results){
@@ -33,6 +34,7 @@ async function collect(current,request=fetch,record=()=>{}){
  }
  const observations=Object.fromEntries(results.map(({value:{game,rows}})=>[game,rows]));
  const data=D.validate(next),today=new Date(Date.now()+7*3600000).toISOString().slice(0,10);for(const g of Object.keys(URLS))if(data[g].at(-1).date>today)throw Error('Minh Ngọc chứa kết quả tương lai');
- return {data,diff:D.compare(base,data),evidence,provider:'MINH_NGOC',verification:'SECONDARY_SOURCE_PENDING_OFFICIAL',overlap,observations};
+ const awards=Object.fromEntries(results.map(({value:{game,awards}})=>[game,awards]));
+ return {data,diff:D.compare(base,data),evidence,awards,provider:'MINH_NGOC',verification:'SECONDARY_SOURCE_PENDING_OFFICIAL',overlap,observations};
 }
 module.exports={parse,collect,URLS};
