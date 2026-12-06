@@ -29,10 +29,28 @@ def create_record(snapshot, snapshot_sha, game, now, run_id):
         raise ValueError('Past cutoff or missing latest result; do not skip draw')
     if iso(snapshot['updated_at']) > now:
         raise ValueError('Future snapshot timestamp')
-    if snapshot.get('pending_official_records'):
-        raise ValueError('Pending official reconciliation; no new lock')
+    pending = [r for r in snapshot.get('pending_official_records', []) if r.get('game') == game]
+    rows_index = {(r['id'], r['date']) for r in rows}
+    providers = {
+        'MINH_NGOC': 'https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/' + ('mega-6x45.html' if game == 'mega' else 'power-6x55.html'),
+        'DAI_PHAT': 'https://xosodaiphat.com/' + ('xs-mega-xo-so-mega-645.html' if game == 'mega' else 'xs-power-xo-so-power-655.html'),
+    }
+    for row in snapshot.get('pending_official_records', []):
+        if row.get('game') not in DAYS:
+            raise ValueError('Invalid pending game')
+    for row in pending:
+        if (row.get('id'), row.get('date')) not in rows_index or row.get('verification') != 'MINH_NGOC_DAI_PHAT_MATCH':
+            raise ValueError('Unverified training draw; need two matching sources')
+        checks = row.get('source_checks', [])
+        if len(checks) != 2 or {c.get('provider'): c.get('url') for c in checks} != providers or any(
+            not re.fullmatch(r'[a-f0-9]{64}', c.get('sha256', '')) or not (
+                iso(row['date'] + 'T18:30:00+07:00') <= iso(c['collected_at']) <= now
+            ) for c in checks
+        ):
+            raise ValueError('Incomplete or invalid dual-source evidence')
+
     chosen = predict_next(rows, game)
-    return {'schema': 'vlt-prospective-lock-v1', 'mode': 'PROSPECTIVE_RESEARCH', 'model_version': VERSION, 'game': game, 'target': target, 'created_at_runner': now.isoformat(), 'seed': SEED, 'numpy': '2.3.5', 'training_rows': len(rows), 'training_cutoff': rows[-1]['date'], 'snapshot_sha256': snapshot_sha, 'source_policy': 'OFFICIAL_SNAPSHOT_NO_PENDING_RECORDS', 'pilot01_script_sha256': '18a45d4683c2c35424f6a92f6ccde77f50001fe510439c584388232591ab9bde', 'tickets': [{'method': m, 'numbers': list(t)} for m, tickets in chosen.items() for t in tickets], 'github_run_id': run_id, 'github_run_attempt': int(os.environ.get('GITHUB_RUN_ATTEMPT', '1')), 'timestamp_policy': 'CHECK_GITHUB_SUCCESS_AND_COMPLETED_AT_BEFORE_CUTOFF', 'official_issuance': False, 'advantage_claim': False}
+    return {'schema': 'vlt-prospective-lock-v1', 'mode': 'PROSPECTIVE_RESEARCH', 'model_version': VERSION, 'game': game, 'target': target, 'created_at_runner': now.isoformat(), 'seed': SEED, 'numpy': '2.3.5', 'training_rows': len(rows), 'training_cutoff': rows[-1]['date'], 'snapshot_sha256': snapshot_sha, 'source_policy': 'DUAL_MATCH_PENDING_VIETLOTT' if pending else 'OFFICIAL_SNAPSHOT_NO_PENDING_RECORDS', 'pilot01_script_sha256': '18a45d4683c2c35424f6a92f6ccde77f50001fe510439c584388232591ab9bde', 'tickets': [{'method': m, 'numbers': list(t)} for m, tickets in chosen.items() for t in tickets], 'github_run_id': run_id, 'github_run_attempt': int(os.environ.get('GITHUB_RUN_ATTEMPT', '1')), 'timestamp_policy': 'CHECK_GITHUB_SUCCESS_AND_COMPLETED_AT_BEFORE_CUTOFF', 'official_issuance': False, 'advantage_claim': False}
 def run(root=ROOT, now=None):
     now = now or datetime.now(UTC)
     if os.environ.get('GITHUB_REPOSITORY') != 'nem09999/vlt-app' or not re.fullmatch(r'\d+', os.environ.get('GITHUB_RUN_ID', '')):
@@ -58,6 +76,12 @@ def run(root=ROOT, now=None):
     index = json.loads(index_path.read_text('utf-8')) if index_path.exists() else {'schema': 'vlt-lock-index-v1', 'records': []}
     added = 0
     for game in DAYS:
+        if status.get('provider') == 'MINH_NGOC_DAI_PHAT' and game not in (status.get('eligible_games') or []):
+            print('LOCK_BLOCKED', game, 'Sources do not agree for this product')
+            continue
+        if status.get('provider') == 'MINH_NGOC':
+            print('LOCK_BLOCKED', game, 'Only one secondary source; no new lock')
+            continue
         target = target_for(snapshot['data'][game][-1], game)
         name = game + '-' + target['id']
         file = folder / (name + '.json')

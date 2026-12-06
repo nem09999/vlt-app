@@ -31,7 +31,8 @@ async function collect(current,request=fetch,record=()=>{}){
   if(!rows.some(r=>r.id===last.id)||overlap[game]<1)throw Error('Minh Ngọc chưa nối được kỳ cuối '+game+' #'+last.id);
   next[game].sort((a,b)=>a.date.localeCompare(b.date));
  }
+ const observations=Object.fromEntries(results.map(({value:{game,rows}})=>[game,rows]));
  const data=D.validate(next),today=new Date(Date.now()+7*3600000).toISOString().slice(0,10);for(const g of Object.keys(URLS))if(data[g].at(-1).date>today)throw Error('Minh Ngọc chứa kết quả tương lai');
- return {data,diff:D.compare(base,data),evidence,provider:'MINH_NGOC',verification:'SECONDARY_SOURCE_PENDING_OFFICIAL',overlap};
+ return {data,diff:D.compare(base,data),evidence,provider:'MINH_NGOC',verification:'SECONDARY_SOURCE_PENDING_OFFICIAL',overlap,observations};
 }
 module.exports={parse,collect,URLS};
