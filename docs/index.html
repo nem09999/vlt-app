@@ -114,6 +114,32 @@
   .jp-metrics { grid-template-columns: 1fr; gap: 5px; }
   .jp-metrics p + p { border-left: 0; padding-left: 0; }
 }
+/*Thêm hiệu ứng chữ 3D */
+  /* VLT: chữ 3D nhẹ, chỉ đổi phần hiển thị */
+@media screen {
+  .hero h1,
+  .game-heading h2 {
+    color: #fff;
+    text-shadow:
+      0 1px 0 #ffffff50,
+      0 2px 0 var(--vlt-depth, #10243b),
+      0 3px 0 var(--vlt-depth, #10243b),
+      0 6px 10px #0007;
+  }
+  .game { --vlt-depth: #680d24; }
+  .game.power { --vlt-depth: #592e08; }
+
+  .brand, .panel h2, .jackpot h3 {
+    text-shadow: 0 1px 0 #fff, 0 2px 2px #162a483b;
+  }
+  .game .game-body button:not(:disabled),
+  .primary:not(:disabled) {
+    text-shadow: 0 1px 0 #000a, 0 2px 3px #0005;
+  }
+  .actions .file-button:not(:disabled) {
+    text-shadow: 0 1px 0 #fff;
+  }
+}
 
 </style></head><body><main class="shell"><header class="top"><div class="brand"><span>VLT</span> / MEGA & POWER</div><span class="pill">BẢN NGHIÊN CỨU CÁ NHÂN</span></header>
 <section class="hero"><div><div class="eyebrow">Một chạm · Dữ liệu có nguồn · Giữ lịch sử</div><h1>VLT - Mô Hình Dự Đoán <br>Chọn sản phẩm . Mega/Power </h1><p>Ứng dụng nghiên cứu Mega 6/45 và Power 6/55. Ứng dụng chạy Offline - Cập nhật dữ liệu khi Online.</p></div><div class="stamp">Dữ liệu cập nhật vào lúc:<br><b id="asof"></b><br><span id="data-trust"></span></div></section>
