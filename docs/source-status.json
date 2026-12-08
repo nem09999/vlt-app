@@ -1,11 +1,12 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-06T20:36:06.249Z",
-  "status": "VERIFIED_NO_CHANGE",
-  "snapshot_sha256": "6ae2729a33500cc486d5a1cf2d605199f7ea3ae259e54167ff4609425e59af21",
+  "checked_at": "2026-12-08T13:23:09.577Z",
+  "status": "UPDATED",
+  "snapshot_sha256": "c91d8a96d64e7e1fdc70a0d16df5377ae94077ca1bac4d89b6f2858a2894d85c",
+  "added": 1,
   "provider": "MINH_NGOC_DAI_PHAT",
   "verification": "MINH_NGOC_DAI_PHAT_MATCH",
-  "official_unavailable": true,
+  "official_unavailable": false,
   "overlap": null,
   "eligible_games": [
     "mega",
@@ -105,53 +106,53 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
-          "collected_at": "2026-12-06T20:36:06.104Z",
-          "sha256": "5df50e7c0884dcbb9aa92ddc1d7748cb4651e8f2bc618af53575a2d70419d121"
+          "collected_at": "2026-12-08T13:23:09.501Z",
+          "sha256": "5c6b7cfc18d3c3b4145e66328071c14443d4701334b0d43382932c4d203fb097"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-mega-xo-so-mega-645.html",
-          "collected_at": "2026-12-06T20:36:05.353Z",
-          "sha256": "a4fe653841be650c07d2b5d2471cd0923410ea067eb2ec5ee730f9bde17d455b"
+          "collected_at": "2026-12-08T13:23:08.297Z",
+          "sha256": "5c30a2fceb9b4823e51134e5eb2fd392add3b812257bc49969d8ce6f6abe2ef9"
         }
       ]
     },
     "power": {
       "game": "power",
-      "id": "01433",
-      "date": "2026-12-05",
+      "id": "01434",
+      "date": "2026-12-08",
       "result": [
-        8,
-        11,
-        17,
-        21,
-        25,
-        50,
-        38
+        2,
+        3,
+        5,
+        15,
+        34,
+        44,
+        29
       ],
       "verification": "MINH_NGOC_DAI_PHAT_MATCH",
       "awards": {
         "Jackpot 1": {
           "winners": 0,
-          "publishedAmount": 63338488500
+          "publishedAmount": 66526149900
         },
         "Jackpot 2": {
-          "winners": 1,
-          "publishedAmount": 3347893100
+          "winners": 0,
+          "publishedAmount": 3354184600
         }
       },
       "source_checks": [
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
-          "collected_at": "2026-12-06T20:36:06.216Z",
-          "sha256": "ecb05916d5c2de0cc991a523ba66884195849c9bb46549522b9133030845b215"
+          "collected_at": "2026-12-08T13:23:09.524Z",
+          "sha256": "2f0371c24cb968515576e64730021105152a476132665f0cbc8adaf2bc0009a2"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
-          "collected_at": "2026-12-06T20:36:04.921Z",
-          "sha256": "8798bf99a5dc334df207d6b2552a9ddd1399d27b53705ac77c45a81a443249bc"
+          "collected_at": "2026-12-08T13:23:08.541Z",
+          "sha256": "ababac26dcf6185da5e9c212affc9fd5f7e3d4a66870b9ade533d53f34b3667a"
         }
       ]
     }
