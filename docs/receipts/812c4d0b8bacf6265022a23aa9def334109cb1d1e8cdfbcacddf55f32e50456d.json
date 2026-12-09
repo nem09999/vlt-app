@@ -1,0 +1,26 @@
+{
+  "schema": "vlt-source-receipt-v1",
+  "updated_at": "2026-12-09T15:00:05.131Z",
+  "previous_sha256": "c91d8a96d64e7e1fdc70a0d16df5377ae94077ca1bac4d89b6f2858a2894d85c",
+  "snapshot_sha256": "812c4d0b8bacf6265022a23aa9def334109cb1d1e8cdfbcacddf55f32e50456d",
+  "added": 1,
+  "evidence": [
+    {
+      "provider": "MINH_NGOC",
+      "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
+      "method": "GET",
+      "collected_at": "2026-12-09T14:59:54.701Z",
+      "sha256": "52f856e6688178eb87d518ad9e773354ce4ff23925b7fc3c65b38640cc97fa2b",
+      "bytes": 267107
+    },
+    {
+      "provider": "DAI_PHAT",
+      "url": "https://xosodaiphat.com/xs-mega-xo-so-mega-645.html",
+      "method": "GET",
+      "collected_at": "2026-12-09T15:00:00.525Z",
+      "sha256": "07a37337f3dce63bf167c6bbe53988208d505fc0cb22a85703d0d5ad62815563",
+      "bytes": 74073
+    }
+  ],
+  "official_issuance": false
+}

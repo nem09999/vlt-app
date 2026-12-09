@@ -1,15 +1,15 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-08T23:35:59.006Z",
-  "status": "VERIFIED_NO_CHANGE",
-  "snapshot_sha256": "c91d8a96d64e7e1fdc70a0d16df5377ae94077ca1bac4d89b6f2858a2894d85c",
+  "checked_at": "2026-12-09T15:00:05.132Z",
+  "status": "UPDATED",
+  "snapshot_sha256": "812c4d0b8bacf6265022a23aa9def334109cb1d1e8cdfbcacddf55f32e50456d",
+  "added": 1,
   "provider": "MINH_NGOC_DAI_PHAT",
   "verification": "MINH_NGOC_DAI_PHAT_MATCH",
-  "official_unavailable": true,
+  "official_unavailable": false,
   "overlap": null,
   "eligible_games": [
-    "mega",
-    "power"
+    "mega"
   ],
   "jackpots": {
     "schema": "vlt-jackpots-v1",
@@ -84,35 +84,35 @@
   "jackpots_cross_checked": {
     "mega": {
       "game": "mega",
-      "id": "01598",
-      "date": "2026-12-06",
+      "id": "01599",
+      "date": "2026-12-09",
       "result": [
-        14,
-        26,
-        27,
-        29,
+        20,
+        22,
         30,
-        39
+        33,
+        34,
+        44
       ],
       "verification": "MINH_NGOC_DAI_PHAT_MATCH",
       "awards": {
         "Jackpot": {
           "winners": 0,
-          "publishedAmount": 36187252500
+          "publishedAmount": 41570628000
         }
       },
       "source_checks": [
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
-          "collected_at": "2026-12-08T23:35:58.972Z",
-          "sha256": "7921bab0c49b01cc0b84d7c2bf6c73d616bc0120e3af5c4a9c28e2b0b0e14fff"
+          "collected_at": "2026-12-09T14:59:54.701Z",
+          "sha256": "52f856e6688178eb87d518ad9e773354ce4ff23925b7fc3c65b38640cc97fa2b"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-mega-xo-so-mega-645.html",
-          "collected_at": "2026-12-08T23:35:57.827Z",
-          "sha256": "22178db4ab487ebdffcc513f13abc7018cd8d25ec99eb7b6045b6c04bc7b8e01"
+          "collected_at": "2026-12-09T15:00:00.525Z",
+          "sha256": "07a37337f3dce63bf167c6bbe53988208d505fc0cb22a85703d0d5ad62815563"
         }
       ]
     },
