@@ -1,11 +1,12 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-13T04:32:15.391Z",
-  "status": "VERIFIED_NO_CHANGE",
-  "snapshot_sha256": "1871405bc8b7f38d7dcb1b0cbdc4c71b217c3cc62a1e4107f2e4fc210924b13b",
+  "checked_at": "2026-12-13T16:08:39.244Z",
+  "status": "UPDATED",
+  "snapshot_sha256": "86f065c2b6276fc2b97c23193e0b8c4eaea71302f662fca95785d166b8fde5ec",
+  "added": 1,
   "provider": "MINH_NGOC_DAI_PHAT",
   "verification": "MINH_NGOC_DAI_PHAT_MATCH",
-  "official_unavailable": true,
+  "official_unavailable": false,
   "overlap": null,
   "eligible_games": [
     "mega",
@@ -84,35 +85,35 @@
   "jackpots_cross_checked": {
     "mega": {
       "game": "mega",
-      "id": "01600",
-      "date": "2026-12-11",
+      "id": "01601",
+      "date": "2026-12-13",
       "result": [
-        3,
-        8,
-        9,
-        13,
         15,
-        38
+        29,
+        33,
+        37,
+        42,
+        43
       ],
       "verification": "MINH_NGOC_DAI_PHAT_MATCH",
       "awards": {
         "Jackpot": {
-          "winners": 0,
-          "publishedAmount": 46646799500
+          "winners": 1,
+          "publishedAmount": 52140259500
         }
       },
       "source_checks": [
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
-          "collected_at": "2026-12-13T04:32:15.313Z",
-          "sha256": "2abd6dc3762bb73080602d326c1d499709f320ee6dbecca26011ce4465d9df90"
+          "collected_at": "2026-12-13T16:08:38.467Z",
+          "sha256": "d83fc707ef79dac2258500953e0d15cf4882e71c6a13c015cdb835e19730bd7a"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-mega-xo-so-mega-645.html",
-          "collected_at": "2026-12-13T04:32:14.625Z",
-          "sha256": "687523bb6b785b256730c3a854b886fa94c9da0ba186c00c8eef2eb4c4ceb60c"
+          "collected_at": "2026-12-13T16:08:39.225Z",
+          "sha256": "8351f2ac8ab1cfaa4d669c523956a5cba81d018156df13746ff61cc7d18a6f4a"
         }
       ]
     },
@@ -144,14 +145,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
-          "collected_at": "2026-12-13T04:32:15.340Z",
-          "sha256": "7c861610828c25071d2b0371a6a0ae76b93d089271e60bbddc484aa54709fc13"
+          "collected_at": "2026-12-13T16:08:38.714Z",
+          "sha256": "f71bcb29c0a1366ce50309fc5146008ca5a93b99f32aabffe7aea857a571ad63"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
-          "collected_at": "2026-12-13T04:32:14.679Z",
-          "sha256": "3cd80967b950ac209bd66feb8d30e2eaeed7e71df9ecd750f26326c84b073211"
+          "collected_at": "2026-12-13T16:08:37.468Z",
+          "sha256": "55030a178254233475784a20cd1073ec54f643c27258e55c797dc82dc4f9258b"
         }
       ]
     }
