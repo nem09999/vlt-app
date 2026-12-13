@@ -1,11 +1,11 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-13T01:15:45.561Z",
+  "checked_at": "2026-12-13T03:19:49.900Z",
   "status": "VERIFIED_NO_CHANGE",
   "snapshot_sha256": "1871405bc8b7f38d7dcb1b0cbdc4c71b217c3cc62a1e4107f2e4fc210924b13b",
   "provider": "MINH_NGOC_DAI_PHAT",
   "verification": "MINH_NGOC_DAI_PHAT_MATCH",
-  "official_unavailable": false,
+  "official_unavailable": true,
   "overlap": null,
   "eligible_games": [
     "mega",
@@ -13,7 +13,7 @@
   ],
   "jackpots": {
     "schema": "vlt-jackpots-v1",
-    "checked_at": "2026-12-12T05:54:14.239Z",
+    "checked_at": "2026-12-13T03:19:47.548Z",
     "games": {
       "power": {
         "game": "power",
@@ -105,14 +105,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
-          "collected_at": "2026-12-13T01:15:45.509Z",
-          "sha256": "b28c4c76ff0676e0af1bac4aeca3637298cf5fb020940b894b313b54cd449554"
+          "collected_at": "2026-12-13T03:19:49.678Z",
+          "sha256": "465aaacc35a2dbd39cd82878e5581da51853b1694122ac5c414d3f97db8a1cac"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-mega-xo-so-mega-645.html",
-          "collected_at": "2026-12-13T01:15:44.737Z",
-          "sha256": "da23f138bb6e9f4d57db2e421e8fa5c8c663e59b207e9b4393c6dc716d846b64"
+          "collected_at": "2026-12-13T03:19:48.776Z",
+          "sha256": "0cc8e79d6510be2d7c26df256ecbca93df2116566892aacaa0c3ea7448df04ba"
         }
       ]
     },
@@ -144,14 +144,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
-          "collected_at": "2026-12-13T01:15:45.486Z",
-          "sha256": "1a0c7ea8e67d1c7c389dd2e6b40b8d272a4c125261d7ee98b49de704d9c16dc7"
+          "collected_at": "2026-12-13T03:19:49.867Z",
+          "sha256": "84a606cb6cfc16b558b81236ade37845f9b75f841a062b31892852ce7d99e0c0"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
-          "collected_at": "2026-12-13T01:15:44.741Z",
-          "sha256": "811515fab4d058b4f10e050737971de53ac1835aaf93f43f44f0263e1a6f3436"
+          "collected_at": "2026-12-13T03:19:48.613Z",
+          "sha256": "02ba73d1c0000854c5d09b94b9c7f071581de9fae54ada44004b50289cfa02bb"
         }
       ]
     }
