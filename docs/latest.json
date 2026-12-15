@@ -1,10 +1,10 @@
 {
   "schema": "vlt-manifest-v1",
-  "snapshot": "snapshots/86f065c2b6276fc2b97c23193e0b8c4eaea71302f662fca95785d166b8fde5ec.json",
-  "sha256": "86f065c2b6276fc2b97c23193e0b8c4eaea71302f662fca95785d166b8fde5ec",
-  "updated_at": "2026-12-13T16:08:39.243Z",
+  "snapshot": "snapshots/4fcab95548bca87ca14cfec07a1cacc9335c50a0fda182be9829fb23d51d78b7.json",
+  "sha256": "4fcab95548bca87ca14cfec07a1cacc9335c50a0fda182be9829fb23d51d78b7",
+  "updated_at": "2026-12-15T21:47:47.143Z",
   "cutoffs": {
     "mega": "2026-12-13",
-    "power": "2026-12-12"
+    "power": "2026-12-15"
   }
 }
