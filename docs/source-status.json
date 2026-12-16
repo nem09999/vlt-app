@@ -1,9 +1,8 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-16T13:32:33.489Z",
-  "status": "UPDATED",
+  "checked_at": "2026-12-16T19:29:55.769Z",
+  "status": "VERIFIED_NO_CHANGE",
   "snapshot_sha256": "242b430c7a2ed51737d4a64706ea124dd616ce9cca5c84d37a3b68633b2f1d6e",
-  "added": 1,
   "provider": "MINH_NGOC_DAI_PHAT",
   "verification": "MINH_NGOC_DAI_PHAT_MATCH",
   "official_unavailable": false,
@@ -106,14 +105,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
-          "collected_at": "2026-12-16T13:32:32.202Z",
-          "sha256": "3e17e40b9ed4725a86c0ad86b5d0bceb9721c42d0db998fdf505ea1e3d72b119"
+          "collected_at": "2026-12-16T19:29:55.728Z",
+          "sha256": "3b3f80ea2ef551f00674d7b6bacdb2f85a62445ba3ae5e3c51c967d755811031"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-mega-xo-so-mega-645.html",
-          "collected_at": "2026-12-16T13:32:31.642Z",
-          "sha256": "ebfdb1445cc3d6279c64dca58bb6d84855a7f09e5b88c3f12ee2f7ff1b7c10ff"
+          "collected_at": "2026-12-16T19:29:55.067Z",
+          "sha256": "2a07131b804a3e5c28c95c53c8d3d81c54df660416f9137b727ead8cf3eb7eda"
         }
       ]
     },
@@ -145,14 +144,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
-          "collected_at": "2026-12-16T13:32:32.318Z",
-          "sha256": "b4d5d7c1a202def41dd9adf4e2da00b7147993bfbcf6d1a037dd0cb35ebb1257"
+          "collected_at": "2026-12-16T19:29:55.583Z",
+          "sha256": "bf771f41142e8e84d2541660eb8b3adf083d90e0da2f126076d357925ebcdf23"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
-          "collected_at": "2026-12-16T13:32:33.474Z",
-          "sha256": "9337798aba06160938d35a09e0d4e82f98941865765a67d283a4f5487f3a863b"
+          "collected_at": "2026-12-16T19:29:54.840Z",
+          "sha256": "464c073c4c27558de391f4cd76a00c4e94e782a408b7abc88bbc964add89a876"
         }
       ]
     }
