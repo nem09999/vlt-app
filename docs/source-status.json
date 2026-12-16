@@ -1,11 +1,11 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-16T04:24:01.884Z",
+  "checked_at": "2026-12-16T05:14:50.387Z",
   "status": "VERIFIED_NO_CHANGE",
   "snapshot_sha256": "4fcab95548bca87ca14cfec07a1cacc9335c50a0fda182be9829fb23d51d78b7",
   "provider": "MINH_NGOC_DAI_PHAT",
   "verification": "MINH_NGOC_DAI_PHAT_MATCH",
-  "official_unavailable": false,
+  "official_unavailable": true,
   "overlap": null,
   "eligible_games": [
     "mega",
@@ -13,34 +13,8 @@
   ],
   "jackpots": {
     "schema": "vlt-jackpots-v1",
-    "checked_at": "2026-12-14T03:48:44.140Z",
+    "checked_at": "2026-12-16T05:14:48.126Z",
     "games": {
-      "mega": {
-        "game": "mega",
-        "id": "01594",
-        "date": "2026-11-27",
-        "result": [
-          5,
-          23,
-          27,
-          35,
-          38,
-          45
-        ],
-        "awards": {
-          "Jackpot": {
-            "winners": 0,
-            "publishedAmount": 24014533000,
-            "totalAmount": null,
-            "perTicketAmount": null,
-            "valueBasis": "published_unspecified"
-          }
-        },
-        "verification": "OFFICIAL_HTTPS",
-        "source_url": "https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/645",
-        "checked_at": "2026-11-28T04:37:41.229Z",
-        "source_sha256": "8d378862f315fcdbe190218f07886e80f487e4d4127379557a9d2db5f3120208"
-      },
       "power": {
         "game": "power",
         "id": "01429",
@@ -74,11 +48,37 @@
         "source_url": "https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/655",
         "checked_at": "2026-11-28T04:37:41.229Z",
         "source_sha256": "ecbc69b98a8da4c41f695cf4a3f6cd9d54a01d2c628155258a451c0447701842"
+      },
+      "mega": {
+        "game": "mega",
+        "id": "01594",
+        "date": "2026-11-27",
+        "result": [
+          5,
+          23,
+          27,
+          35,
+          38,
+          45
+        ],
+        "awards": {
+          "Jackpot": {
+            "winners": 0,
+            "publishedAmount": 24014533000,
+            "totalAmount": null,
+            "perTicketAmount": null,
+            "valueBasis": "published_unspecified"
+          }
+        },
+        "verification": "OFFICIAL_HTTPS",
+        "source_url": "https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/645",
+        "checked_at": "2026-11-28T04:37:41.229Z",
+        "source_sha256": "8d378862f315fcdbe190218f07886e80f487e4d4127379557a9d2db5f3120208"
       }
     },
     "errors": {
-      "mega": "HTTP_403",
-      "power": "HTTP_403"
+      "power": "HTTP_403",
+      "mega": "HTTP_403"
     }
   },
   "jackpots_cross_checked": {
@@ -105,14 +105,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
-          "collected_at": "2026-12-16T04:24:01.632Z",
-          "sha256": "5ef7ecede20b68689e07a6a8478b2c86d5e8d6873fa3fbfb74691f7aececf803"
+          "collected_at": "2026-12-16T05:14:50.158Z",
+          "sha256": "2e66b8934284e49e44978ad312abfad99d91f5bf530bd8b11d47bf453f8d107c"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-mega-xo-so-mega-645.html",
-          "collected_at": "2026-12-16T04:24:00.981Z",
-          "sha256": "1a5eec33e886d69c56cc82a7f5b2a4ca5e525076036db9e7d01ebe6fd5098cc3"
+          "collected_at": "2026-12-16T05:14:49.275Z",
+          "sha256": "42adcb7722504b9845182aaa02e63e6efe06a59e4e76febd3496d48070f5d07d"
         }
       ]
     },
@@ -144,14 +144,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
-          "collected_at": "2026-12-16T04:24:01.847Z",
-          "sha256": "6aeba0c4288369b01bd92df0e5c6b05f72da158520ddd499820bc86fdb32ec3d"
+          "collected_at": "2026-12-16T05:14:50.353Z",
+          "sha256": "e3bd9221a42c6ffa8aa79467bdf063990bc83253b7ccfe6606df113d52fe71e8"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
-          "collected_at": "2026-12-16T04:24:00.887Z",
-          "sha256": "dda944797e77887c965b5bf1dfdbd5afdc483829609b86fe556c731cc435a2da"
+          "collected_at": "2026-12-16T05:14:49.280Z",
+          "sha256": "789787f05fe8656793dcb2aeeb290519eeb312a5e95921553f443f654ca18c8c"
         }
       ]
     }
