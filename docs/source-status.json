@@ -1,6 +1,6 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-16T20:26:04.311Z",
+  "checked_at": "2026-12-16T21:07:40.608Z",
   "status": "VERIFIED_NO_CHANGE",
   "snapshot_sha256": "242b430c7a2ed51737d4a64706ea124dd616ce9cca5c84d37a3b68633b2f1d6e",
   "provider": "MINH_NGOC_DAI_PHAT",
@@ -13,34 +13,8 @@
   ],
   "jackpots": {
     "schema": "vlt-jackpots-v1",
-    "checked_at": "2026-12-16T20:26:01.786Z",
+    "checked_at": "2026-12-16T21:07:38.326Z",
     "games": {
-      "mega": {
-        "game": "mega",
-        "id": "01594",
-        "date": "2026-11-27",
-        "result": [
-          5,
-          23,
-          27,
-          35,
-          38,
-          45
-        ],
-        "awards": {
-          "Jackpot": {
-            "winners": 0,
-            "publishedAmount": 24014533000,
-            "totalAmount": null,
-            "perTicketAmount": null,
-            "valueBasis": "published_unspecified"
-          }
-        },
-        "verification": "OFFICIAL_HTTPS",
-        "source_url": "https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/645",
-        "checked_at": "2026-11-28T04:37:41.229Z",
-        "source_sha256": "8d378862f315fcdbe190218f07886e80f487e4d4127379557a9d2db5f3120208"
-      },
       "power": {
         "game": "power",
         "id": "01429",
@@ -74,11 +48,37 @@
         "source_url": "https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/655",
         "checked_at": "2026-11-28T04:37:41.229Z",
         "source_sha256": "ecbc69b98a8da4c41f695cf4a3f6cd9d54a01d2c628155258a451c0447701842"
+      },
+      "mega": {
+        "game": "mega",
+        "id": "01594",
+        "date": "2026-11-27",
+        "result": [
+          5,
+          23,
+          27,
+          35,
+          38,
+          45
+        ],
+        "awards": {
+          "Jackpot": {
+            "winners": 0,
+            "publishedAmount": 24014533000,
+            "totalAmount": null,
+            "perTicketAmount": null,
+            "valueBasis": "published_unspecified"
+          }
+        },
+        "verification": "OFFICIAL_HTTPS",
+        "source_url": "https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/645",
+        "checked_at": "2026-11-28T04:37:41.229Z",
+        "source_sha256": "8d378862f315fcdbe190218f07886e80f487e4d4127379557a9d2db5f3120208"
       }
     },
     "errors": {
-      "mega": "HTTP_403",
-      "power": "HTTP_403"
+      "power": "HTTP_403",
+      "mega": "HTTP_403"
     }
   },
   "jackpots_cross_checked": {
@@ -105,14 +105,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
-          "collected_at": "2026-12-16T20:26:04.031Z",
-          "sha256": "d9bf8de5852ce7938800b3a88cf15c8e7dae5d0ba829bcd3aedcc6af92eef23c"
+          "collected_at": "2026-12-16T21:07:40.403Z",
+          "sha256": "0cc9cb4958df297d9e4c42ebfde98a7382d07702c387b1209263f6421418f57d"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-mega-xo-so-mega-645.html",
-          "collected_at": "2026-12-16T20:26:03.364Z",
-          "sha256": "f22d06f5697317be3f7e6e563ab46072ac741b4b67bc1f672f6a5420735ba71a"
+          "collected_at": "2026-12-16T21:07:39.520Z",
+          "sha256": "6a0f033326943da567e17cdd361c6cd261c42990f55665f1dae68a663cb4eb14"
         }
       ]
     },
@@ -144,14 +144,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
-          "collected_at": "2026-12-16T20:26:04.277Z",
-          "sha256": "684a14b65e0a5f7ebe6c46d6c22a40667394cb03733311d2b4230a7b9ea1bb84"
+          "collected_at": "2026-12-16T21:07:40.571Z",
+          "sha256": "5c76b021d47f69be51a2670c9b8b186f14d234caffe68c0309f080a8c324d879"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
-          "collected_at": "2026-12-16T20:26:03.334Z",
-          "sha256": "bdcb1fcbb49ef2f5a84cf663d502c69a2bfde56072d7ce403be33b91da61bd3c"
+          "collected_at": "2026-12-16T21:07:39.535Z",
+          "sha256": "f6e3b8e642840ddea7959be6095c631ca30c6368316d9d0bd159ff1ebda05906"
         }
       ]
     }
