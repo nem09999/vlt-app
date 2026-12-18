@@ -1,0 +1,42 @@
+{
+  "schema": "vlt-source-receipt-v1",
+  "updated_at": "2026-12-18T15:49:40.493Z",
+  "previous_sha256": "c132ce2157215f9208f0e8ebe8dcd4ae578a694eea7a98e72e0adbd89e9670cf",
+  "snapshot_sha256": "ef4ff4da1e4f08a66effb44c01c2aadff38ad7301c39b874f2dab8f6dfffa754",
+  "added": 1,
+  "evidence": [
+    {
+      "provider": "MINH_NGOC",
+      "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
+      "method": "GET",
+      "collected_at": "2026-12-18T15:49:40.458Z",
+      "sha256": "e8c612c715f81215f48fdcb9dc567e1f3d2db66306f74138a628566f3388e4e5",
+      "bytes": 267153
+    },
+    {
+      "provider": "DAI_PHAT",
+      "url": "https://xosodaiphat.com/xs-mega-xo-so-mega-645.html",
+      "method": "GET",
+      "collected_at": "2026-12-18T15:49:39.427Z",
+      "sha256": "aaa55aa009f60adbe73b1d1d5a825eb164467c5e2c050145afe19d6c31b8f1e4",
+      "bytes": 71625
+    },
+    {
+      "provider": "MINH_NGOC",
+      "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
+      "method": "GET",
+      "collected_at": "2026-12-18T15:49:40.436Z",
+      "sha256": "b05514dbafbd601b0db930340b8cd2a3a3a33b9b655f262484059f2e5b71438a",
+      "bytes": 303457
+    },
+    {
+      "provider": "DAI_PHAT",
+      "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
+      "method": "GET",
+      "collected_at": "2026-12-18T15:49:39.616Z",
+      "sha256": "a95d3af92e97986bf83657ce248128d55082f90f83d5d17b50612d46ffd60a58",
+      "bytes": 75644
+    }
+  ],
+  "official_issuance": false
+}
