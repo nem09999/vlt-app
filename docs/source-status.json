@@ -1,6 +1,6 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-19T16:03:33.595Z",
+  "checked_at": "2026-12-19T17:08:40.856Z",
   "status": "VERIFIED_NO_CHANGE",
   "snapshot_sha256": "fe4adc20705ee4b66555ccccecfc5eeefd40e39a6d23e1cbccd3667ee09ad332",
   "provider": "MINH_NGOC_DAI_PHAT",
@@ -13,7 +13,7 @@
   ],
   "jackpots": {
     "schema": "vlt-jackpots-v1",
-    "checked_at": "2026-12-19T16:03:31.104Z",
+    "checked_at": "2026-12-19T17:08:38.761Z",
     "games": {
       "mega": {
         "game": "mega",
@@ -105,14 +105,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html",
-          "collected_at": "2026-12-19T16:03:33.412Z",
-          "sha256": "0226256b51dbc9797828fd3138d4e86ba5daa7e35b7200d564a4520439345488"
+          "collected_at": "2026-12-19T17:08:40.721Z",
+          "sha256": "b2bca2c5a713bbfd25f74b730716eb3d81527160feb016dab9be60f47392b513"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-mega-xo-so-mega-645.html",
-          "collected_at": "2026-12-19T16:03:32.593Z",
-          "sha256": "02230bcaba347a2681624f254316bcc1cfff7753f7272fb5d4e9861605a1151d"
+          "collected_at": "2026-12-19T17:08:39.651Z",
+          "sha256": "fb59111473af2bc599902b77ee20cd2c6c2d12d0acfda2ba83243c77e840a11c"
         }
       ]
     },
@@ -144,14 +144,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
-          "collected_at": "2026-12-19T16:03:33.559Z",
-          "sha256": "612bc002f6aa26b6d31b59e395d9f01eb43c84245c2653feeaae4e682738015f"
+          "collected_at": "2026-12-19T17:08:40.819Z",
+          "sha256": "ef14271266ec1562d273c30dc3d8a2503157d385c58364ed2c6b653f32827e13"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
-          "collected_at": "2026-12-19T16:03:32.591Z",
-          "sha256": "91fda03509bdcb7e406386ce0dbafd618cdbb50a9c279094b22726d35b49ec85"
+          "collected_at": "2026-12-19T17:08:40.078Z",
+          "sha256": "5bd2ae750c41718fe4745f07345ad67c578ba088a4e945dd91cfa68eeed821b7"
         }
       ]
     }
