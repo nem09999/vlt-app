@@ -1,6 +1,6 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-20T08:18:22.422Z",
+  "checked_at": "2026-12-20T15:17:17.109Z",
   "status": "VERIFIED_NO_CHANGE",
   "snapshot_sha256": "fe4adc20705ee4b66555ccccecfc5eeefd40e39a6d23e1cbccd3667ee09ad332",
   "provider": "MINH_NGOC_DAI_PHAT",
@@ -8,7 +8,6 @@
   "official_unavailable": false,
   "overlap": null,
   "eligible_games": [
-    "mega",
     "power"
   ],
   "jackpots": {
@@ -144,14 +143,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
-          "collected_at": "2026-12-20T08:18:22.370Z",
-          "sha256": "53b06249629abc69d84046924e6d859a4a00b6e038577541b4ef188be1dcb87f"
+          "collected_at": "2026-12-20T15:17:14.916Z",
+          "sha256": "7ce74b89b533384f5f29c8ea3e0c4445f7b3793bac097d5a730a4742aa93af41"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
-          "collected_at": "2026-12-20T08:18:21.566Z",
-          "sha256": "68165a64dd8ab0ffa2ab527baf45d796d6c2785c7feee3704a0358259456f142"
+          "collected_at": "2026-12-20T15:17:17.089Z",
+          "sha256": "00774f8e66dd92536572edcbf2cc31acf19986e6f208fb7fed2864fba334f849"
         }
       ]
     }
