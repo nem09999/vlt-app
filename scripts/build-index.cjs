@@ -286,8 +286,10 @@ input[type=file]{max-width:100%;padding:9px;border:1px dashed var(--border);bord
 #import-game{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
 .mono{font-family:ui-monospace,monospace}
 .v3-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.v3-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;box-shadow:0 8px 24px #0004}
+.v3-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;box-shadow:0 8px 24px #0004;max-width:92vw;text-align:center}
 .v3-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes v3Flash{0%{box-shadow:0 0 0 3px #0d948899;border-radius:12px}100%{box-shadow:0 0 0 0 transparent;border-radius:12px}}
+.v3-flash{animation:v3Flash .7s ease-out}
 
 @media(max-width:820px){
   .grid,.v3-tickets-grid,.an-grid,.ticket-list{grid-template-columns:minmax(0,1fr)}
@@ -445,7 +447,7 @@ const html=`<!doctype html>
         <div id="v3-top-nums" class="v3-top-nums"></div>
       </div>
 
-      <div class="v3-controls" style="justify-content:space-between">
+      <div id="v3-tickets-anchor" class="v3-controls" style="justify-content:space-between;scroll-margin-top:80px">
         <div class="seg" role="group" aria-label="Lọc theo chiến lược">
           <button type="button" data-v3-filter="all" class="active">Tất cả (20)</button>
           <button type="button" data-v3-filter="ensemble">Ensemble (5)</button>

@@ -20,6 +20,8 @@ let state={
  game:'mega',
  mode:'next',
  seed:73100,
+ runCount:0,
+ prevSig:'',
  methodFilter:'all',
  lastV3:null,
  analyticsGame:'mega',
@@ -105,31 +107,60 @@ function tickCountdown(){
 }
 
 /* 3. Studio Dự Đoán V3 (PILOT-03) */
-async function runV3(game,mode){
+async function runV3(game,mode,userAction=false){
  if(game)state.game=game;
  if(mode)state.mode=mode;
  syncV3Controls();
  const seedInput=$('v3-seed');
- const parsedSeed=seedInput?parseInt(seedInput.value,10):73100;
- state.seed=Number.isInteger(parsedSeed)&&parsedSeed>=1&&parsedSeed<=4294967295?parsedSeed:73100;
+ const rawSeed=seedInput?seedInput.value.trim():'73100';
+ const parsedSeed=Number(rawSeed);
+ const seedValid=rawSeed!==''&&Number.isInteger(parsedSeed)&&parsedSeed>=1&&parsedSeed<=4294967295;
+ if(!seedValid&&userAction)showToast('Seed phải là số nguyên từ 1 đến 4.294.967.295 — dùng mặc định 73100.');
+ state.seed=seedValid?parsedSeed:73100;
  if(seedInput)seedInput.value=String(state.seed);
 
  const statusEl=$('v3-status');
- if(statusEl)statusEl.textContent='Đang tính 5 lớp tín hiệu & tối ưu phủ 400 bộ ba…';
+ const runBtn=$('v3-run-btn');
+ if(statusEl)statusEl.textContent='⏳ Đang tính 5 lớp tín hiệu & tối ưu phủ 400 bộ ba (Seed '+state.seed+')…';
+ if(userAction&&runBtn){runBtn.disabled=true;runBtn.textContent='⏳ Đang chạy…';}
+ // Yield a frame on user click so loading feedback paints immediately
+ if(userAction)await new Promise(r=>setTimeout(r,35));
+
  const rows=active.data[state.game];
  try{
   const t0=performance.now();
   const res=VLTv3.predict(state.game,rows,{mode:state.mode,seed:state.seed});
-  const ms=Math.round(performance.now()-t0);
+  const ms=Math.max(1,Math.round(performance.now()-t0));
   const payload={...res,created_at_device:new Date().toISOString(),source_trust:active.trust};
   const hash=await digest(JSON.stringify(payload));
+  const curSig=state.game+'|'+state.mode+'|'+state.seed+'|'+res.training_rows;
+  const sameAsPrev=userAction&&curSig===state.prevSig;
+  state.prevSig=curSig;
+  state.runCount++;
   state.lastV3={payload,sha256:hash};
-  renderV3Result(res,hash,ms);
+  renderV3Result(res,hash,ms,userAction);
+  const nowStr=new Date().toLocaleTimeString('vi-VN',{hour12:false});
+  const t1Str=res.tickets[0].numbers.map(pad).join('-');
   if(statusEl){
-   statusEl.textContent='Hoàn tất trong '+ms+' ms · '+names[state.game]+' #' + res.target.id + ' (' + res.target.date + ') · Huấn luyện từ ' + res.training_rows + ' kỳ đến ' + res.training_cutoff + '.';
+   statusEl.textContent='✓ Lượt #'+state.runCount+' ('+nowStr+') · Seed '+state.seed+' · '+names[state.game]+' #'+res.target.id+' ('+res.target.date+') · '+ms+' ms · Vé #01: '+t1Str;
+   statusEl.classList.remove('v3-flash');void statusEl.offsetWidth;statusEl.classList.add('v3-flash');
+  }
+  if(userAction){
+   showToast(sameAsPrev
+    ?'✓ Đã chạy lại Seed '+state.seed+' (cùng Seed giữ nguyên 20 bộ · bấm 🎲 Đổi seed để tạo bộ mới)'
+    :'✓ Đã tạo 20 bộ '+names[state.game]+' · Seed '+state.seed+' (Vé #01: '+t1Str+')'
+   );
+   const anchor=$('v3-tickets-anchor');
+   if(anchor){
+    const rect=anchor.getBoundingClientRect();
+    if(rect.top>window.innerHeight-120||rect.top<40)anchor.scrollIntoView({behavior:'smooth',block:'start'});
+   }
   }
  }catch(e){
   if(statusEl)statusEl.textContent='Lỗi chạy V3: '+e.message;
+  if(userAction)showToast('Lỗi chạy PILOT-03: '+e.message);
+ }finally{
+  if(runBtn){runBtn.disabled=false;runBtn.textContent='⚡ Chạy PILOT-03';}
  }
 }
 
@@ -139,7 +170,7 @@ function syncV3Controls(){
  document.querySelectorAll('[data-v3-filter]').forEach(b=>b.classList.toggle('active',b.dataset.v3Filter===state.methodFilter));
 }
 
-function renderV3Result(res,hash,ms){
+function renderV3Result(res,hash,ms,flash=false){
  const wrap=$('v3-output');if(!wrap)return;
  wrap.style.display='block';
 
@@ -190,12 +221,12 @@ function renderV3Result(res,hash,ms){
  });
 
  // Tickets grid
- renderV3Tickets();
+ renderV3Tickets(flash);
  const meta=$('v3-receipt-meta');
  if(meta)meta.textContent='Engine: '+res.version+' · Seed: '+res.seed+' · SHA-256: '+(hash?hash.slice(0,16)+'…':'local')+' · '+ms+'ms';
 }
 
-function renderV3Tickets(){
+function renderV3Tickets(flash=false){
  const host=$('v3-tickets');if(!host||!state.lastV3)return;
  const res=state.lastV3.payload;
  const isReplay=res.mode==='HISTORICAL_REPLAY_V3';
@@ -228,6 +259,7 @@ function renderV3Tickets(){
   card.append(top,balls,foot);
   host.append(card);
  });
+ if(flash){host.classList.remove('v3-flash');void host.offsetWidth;host.classList.add('v3-flash');}
 }
 
 function exportV3(type){
@@ -492,11 +524,12 @@ function renderChecker(){
 }
 
 function bindEvents(){
- document.querySelectorAll('[data-v3-game]').forEach(b=>b.addEventListener('click',()=>runV3(b.dataset.v3Game,state.mode)));
- document.querySelectorAll('[data-v3-mode]').forEach(b=>b.addEventListener('click',()=>runV3(state.game,b.dataset.v3Mode)));
- document.querySelectorAll('[data-v3-filter]').forEach(b=>b.addEventListener('click',()=>{state.methodFilter=b.dataset.v3Filter;syncV3Controls();renderV3Tickets();}));
- const runBtn=$('v3-run-btn');if(runBtn)runBtn.addEventListener('click',()=>runV3());
- const rndSeed=$('v3-seed-random');if(rndSeed)rndSeed.addEventListener('click',()=>{const s=10000+Math.floor(Math.random()*89999);$('v3-seed').value=String(s);runV3();});
+ document.querySelectorAll('[data-v3-game]').forEach(b=>b.addEventListener('click',()=>runV3(b.dataset.v3Game,state.mode,true)));
+ document.querySelectorAll('[data-v3-mode]').forEach(b=>b.addEventListener('click',()=>runV3(state.game,b.dataset.v3Mode,true)));
+ document.querySelectorAll('[data-v3-filter]').forEach(b=>b.addEventListener('click',()=>{state.methodFilter=b.dataset.v3Filter;syncV3Controls();renderV3Tickets(false);}));
+ const runBtn=$('v3-run-btn');if(runBtn)runBtn.addEventListener('click',()=>runV3(undefined,undefined,true));
+ const seedInput=$('v3-seed');if(seedInput)seedInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runV3(undefined,undefined,true);}});
+ const rndSeed=$('v3-seed-random');if(rndSeed)rndSeed.addEventListener('click',()=>{const s=10000+Math.floor(Math.random()*89999);$('v3-seed').value=String(s);runV3(undefined,undefined,true);});
  const cpAll=$('v3-copy-all');if(cpAll)cpAll.addEventListener('click',()=>exportV3('copy'));
  const dlCsv=$('v3-dl-csv');if(dlCsv)dlCsv.addEventListener('click',()=>exportV3('csv'));
  const dlJson=$('v3-dl-json');if(dlJson)dlJson.addEventListener('click',()=>exportV3('json'));
@@ -505,7 +538,7 @@ function bindEvents(){
  ['mega','power'].forEach(g=>{
   const cardBtn=$(g+'-run-v3');
   if(cardBtn)cardBtn.addEventListener('click',()=>{
-   runV3(g,'next');
+   runV3(g,'next',true);
    const st=$('v3-studio');if(st)st.scrollIntoView({behavior:'smooth',block:'start'});
   });
  });
