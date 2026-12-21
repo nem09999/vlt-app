@@ -12,7 +12,7 @@
     "lib/selection.cjs": "d9a7bf0742f8b2f72a5212b6395c989199c5ea39eddc1f03829c34c0727b7e80",
     "lib/data.cjs": "cb448dbd673b07c79890354f7afcba174bca72db824246b6e1763eca67839ce5",
     "scripts/pilot01_rules.py": "f45323285d6528e171b3835f6131b2db8edd85b7f4ad40aa0ae39b294c286b4b",
-    "scripts/lock-predictions.py": "42ceda100a62a178a35867c93d79a3dd0b1168be1f8f31bcd3a9ec9e077c84b5",
-    "scripts/evaluate-locks.cjs": "c25ebb6f937804f6db2c3324e69184ce3e71b216e39acaa2a9663a6c29534b3f"
+    "scripts/lock-predictions.py": "25def5acb7ecdfa9983fc296782a468a3a888e2d08e8d9608f751e87054ea73f",
+    "scripts/evaluate-locks.cjs": "ca44d511b63bbb93cdf94d477d73b76db04bbda212d164b7ec270f493a94f5dc"
   }
 }
