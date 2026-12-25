@@ -1,6 +1,6 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-25T17:56:53.003Z",
+  "checked_at": "2026-12-25T18:44:57.117Z",
   "status": "VERIFIED_NO_CHANGE",
   "snapshot_sha256": "71275c0c2d574085ea2bdc6d91854a3642ab57bd6a00559e51c5531b1ecd121a",
   "provider": "MINH_NGOC_DAI_PHAT",
@@ -12,8 +12,34 @@
   ],
   "jackpots": {
     "schema": "vlt-jackpots-v1",
-    "checked_at": "2026-12-25T17:56:50.441Z",
+    "checked_at": "2026-12-25T18:44:54.913Z",
     "games": {
+      "mega": {
+        "game": "mega",
+        "id": "01594",
+        "date": "2026-11-27",
+        "result": [
+          5,
+          23,
+          27,
+          35,
+          38,
+          45
+        ],
+        "awards": {
+          "Jackpot": {
+            "winners": 0,
+            "publishedAmount": 24014533000,
+            "totalAmount": null,
+            "perTicketAmount": null,
+            "valueBasis": "published_unspecified"
+          }
+        },
+        "verification": "OFFICIAL_HTTPS",
+        "source_url": "https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/645",
+        "checked_at": "2026-11-28T04:37:41.229Z",
+        "source_sha256": "8d378862f315fcdbe190218f07886e80f487e4d4127379557a9d2db5f3120208"
+      },
       "power": {
         "game": "power",
         "id": "01429",
@@ -47,37 +73,11 @@
         "source_url": "https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/655",
         "checked_at": "2026-11-28T04:37:41.229Z",
         "source_sha256": "ecbc69b98a8da4c41f695cf4a3f6cd9d54a01d2c628155258a451c0447701842"
-      },
-      "mega": {
-        "game": "mega",
-        "id": "01594",
-        "date": "2026-11-27",
-        "result": [
-          5,
-          23,
-          27,
-          35,
-          38,
-          45
-        ],
-        "awards": {
-          "Jackpot": {
-            "winners": 0,
-            "publishedAmount": 24014533000,
-            "totalAmount": null,
-            "perTicketAmount": null,
-            "valueBasis": "published_unspecified"
-          }
-        },
-        "verification": "OFFICIAL_HTTPS",
-        "source_url": "https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/645",
-        "checked_at": "2026-11-28T04:37:41.229Z",
-        "source_sha256": "8d378862f315fcdbe190218f07886e80f487e4d4127379557a9d2db5f3120208"
       }
     },
     "errors": {
-      "power": "HTTP_403",
-      "mega": "HTTP_403"
+      "mega": "HTTP_403",
+      "power": "HTTP_403"
     }
   },
   "jackpots_cross_checked": {
@@ -143,14 +143,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
-          "collected_at": "2026-12-25T17:56:52.788Z",
-          "sha256": "9d77a456d1875341d79bbdec0817399ff72b8679f0f40b6241b76aefa6f0d6a8"
+          "collected_at": "2026-12-25T18:44:57.075Z",
+          "sha256": "bb9e8a06bbcbd65fc6ae44fd74b52fe9a6cae835af2f7d4589280b6c7758c63a"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
-          "collected_at": "2026-12-25T17:56:51.866Z",
-          "sha256": "5b5f2ed6276e61408198fbf024be9a844b31af1c77a28c79357f29cdf56a01d5"
+          "collected_at": "2026-12-25T18:44:55.950Z",
+          "sha256": "849ea41ea7a22340c98c0238b39a1c1106738b1259cdf1e0d40c75b063847bac"
         }
       ]
     }
