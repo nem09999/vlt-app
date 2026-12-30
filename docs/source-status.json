@@ -1,6 +1,6 @@
 {
   "schema": "vlt-source-status-v1",
-  "checked_at": "2026-12-30T09:27:44.575Z",
+  "checked_at": "2026-12-30T20:35:41.298Z",
   "status": "VERIFIED_NO_CHANGE",
   "snapshot_sha256": "c1fcd2395fd40f34773b14d7481e9e06e985b5db18ceff0147939d96baa80019",
   "provider": "MINH_NGOC_DAI_PHAT",
@@ -143,14 +143,14 @@
         {
           "provider": "MINH_NGOC",
           "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
-          "collected_at": "2026-12-30T09:27:44.526Z",
-          "sha256": "32350e8d8f2c59e3ada106e61edea2f8b81e00de380a72d0aea2117699286a73"
+          "collected_at": "2026-12-30T20:35:41.247Z",
+          "sha256": "951a74ab3160a84fc016659d2486fae74047d4e46e9128012b682d478db9abe8"
         },
         {
           "provider": "DAI_PHAT",
           "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
-          "collected_at": "2026-12-30T09:27:43.431Z",
-          "sha256": "a77f95f907099fab6fddd74022e6d6ada06dae38ffbdeae61af33321ceec0cda"
+          "collected_at": "2026-12-30T20:35:40.441Z",
+          "sha256": "a398278137a7667e126beb757df8a9eae9283d47ed9fc17582ea2b25a828c8d0"
         }
       ]
     }
