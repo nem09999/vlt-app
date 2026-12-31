@@ -1,0 +1,26 @@
+{
+  "schema": "vlt-source-receipt-v1",
+  "updated_at": "2026-12-31T17:18:02.984Z",
+  "previous_sha256": "c1fcd2395fd40f34773b14d7481e9e06e985b5db18ceff0147939d96baa80019",
+  "snapshot_sha256": "bc9bc550585bc072d47a95ec4edbd87a2041a9643bc08d8cc730631b2d2f63f8",
+  "added": 1,
+  "evidence": [
+    {
+      "provider": "MINH_NGOC",
+      "url": "https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html",
+      "method": "GET",
+      "collected_at": "2026-12-31T17:18:02.647Z",
+      "sha256": "4444473be0694fb6b3477c6ecfc4721b31db24253a6fb3ae723c95cc56a2f3bc",
+      "bytes": 303431
+    },
+    {
+      "provider": "DAI_PHAT",
+      "url": "https://xosodaiphat.com/xs-power-xo-so-power-655.html",
+      "method": "GET",
+      "collected_at": "2026-12-31T17:18:02.107Z",
+      "sha256": "b51b02e82d2e83e86f07e5463ac1d5590bb19d724105b22ea93d58250b364c94",
+      "bytes": 75636
+    }
+  ],
+  "official_issuance": false
+}
